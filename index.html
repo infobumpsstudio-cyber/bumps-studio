@@ -387,6 +387,82 @@ body.light{--paper:#fff;--paper2:#F1F1EF;--ink:#151515;--mute:#6E6E6A;--line:rgb
 body.light .nav a.on::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3q3-3 6 0t6 0' fill='none' stroke='%231DBDF0' stroke-width='1.2'/%3E%3C/svg%3E")}
 body.light .nav a:hover,body.light .p-back:hover,body.light .next:hover h3,body.light .next:hover .tiny,body.light .foot .info a:hover{color:var(--cy-d);border-color:var(--cy)}
 body.light ::selection{background:var(--cy);color:#fff}
+
+/* ================= SHOP ================= */
+body.light.cream{--paper:#FAF8F3;--paper2:#F0ECE2}
+.shop-head{padding-bottom:56px}
+body.cream .hdr{background:rgba(250,248,243,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:520px){.wm .wm-type{display:none}.nav{gap:13px}}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,44px);padding:10px var(--pad) 120px}
+.sc{display:block}
+.sc .ph{position:relative;overflow:hidden;background:var(--paper2);aspect-ratio:4/5}
+.sc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.sc:hover .ph img{transform:scale(1.04)}
+.sc .badge{position:absolute;left:12px;top:12px;background:var(--cy);color:#1DBDF0;font-size:11px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:20px}
+.sc h3{font-weight:900;font-size:clamp(17px,1.4vw,21px);letter-spacing:.02em;margin-top:14px;line-height:1.3}
+.sc p{font-size:13px;color:var(--mute);margin-top:4px}
+.sc .pr{font-weight:900;font-size:15px;margin-top:8px}
+.sc:hover h3{color:#fff}
+
+.sp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);grid-template-areas:"cover info" "detail info";column-gap:clamp(28px,4vw,72px);padding:96px var(--pad) 100px;align-items:start}
+.sp-cover{grid-area:cover}
+.sp-detail{grid-area:detail}
+.sp-cover img,.sp-detail img{width:100%;height:auto;display:block}
+.sp-detail .img-wrap{position:relative}
+.sp-detail .hot-buy{position:absolute;left:0;right:0;display:block}
+.sp-detail .hot-buy:hover{background:rgba(255,255,255,.14)}
+.sp-info{grid-area:info;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding:4px 6px 30px 0;scrollbar-width:thin}
+.sp-back{font-size:12px;display:inline-flex;gap:6px;color:var(--mute);margin-bottom:22px}
+.sp-back:hover{color:var(--ink)}
+.sp-tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.02em;flex-wrap:wrap}
+.sp-tag b{background:#7A5B34;color:#FAF8F3;padding:4px 11px;border-radius:20px;font-weight:900;letter-spacing:.06em}
+.sp-info h1{font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:1.15;letter-spacing:.01em;margin-top:14px}
+.sp-info .kr{font-size:15px;color:var(--mute);margin-top:6px}
+.sp-info .price{font-weight:900;font-size:clamp(24px,2vw,30px);margin-top:18px;letter-spacing:.01em}
+.sp-info .price small{font-size:13px;font-weight:500;color:var(--mute);margin-left:8px}
+.spec{margin-top:24px;border-top:1px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.spec dt{color:var(--mute);font-size:12.5px}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding:12px 16px;background:var(--paper2);border-radius:10px;font-size:13.5px}
+.qty .st{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:var(--paper)}
+.qty .st button{width:34px;height:34px;font-size:16px;font-weight:700;color:var(--ink)}
+.qty .st span{min-width:26px;text-align:center;font-weight:900}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:13px;color:var(--mute)}
+.total b{font-size:20px;color:var(--ink);font-weight:900}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;width:100%;padding:17px 20px;border-radius:40px;background:#5B87E0;color:#fff!important;font-weight:900;font-size:16px;letter-spacing:.02em;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.buy:hover{background:#3F6FD0;transform:translateY(-2px)}
+.acct{margin-top:14px;padding:13px 16px;border:1px dashed rgba(21,21,21,.25);border-radius:10px;font-size:13px;line-height:1.7}
+.acct b{font-weight:900}
+.acct button{margin-left:8px;font-size:11.5px;font-weight:700;border:1px solid rgba(21,21,21,.25);border-radius:20px;padding:2px 10px;color:var(--ink)}
+.acct button:hover{background:var(--ink);color:var(--paper)}
+.howto{margin:14px 0 0;padding:0;font-size:12.5px;color:var(--mute);line-height:1.7;counter-reset:s}
+.howto li{list-style:none;padding-left:22px;position:relative;margin-top:3px}
+.howto li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:9.5px;font-weight:900;display:grid;place-items:center}
+.acc{margin-top:26px;border-top:1px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 0;font-weight:900;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:18px;font-weight:500;transition:transform .25s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc summary small{font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0;margin-left:8px;font-size:12px;margin-right:auto}
+.acc ul{padding:0 0 16px;margin:0}
+.acc li{list-style:none;position:relative;padding-left:12px;font-size:13px;line-height:1.75;margin-top:4px}
+.acc li::before{content:"";position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+.acc li em{font-style:normal;font-weight:900}
+.contact{margin-top:20px;font-size:12.5px;color:var(--mute);line-height:1.7}
+.contact a{color:var(--ink);border-bottom:1px solid var(--line)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,248,243,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid rgba(21,21,21,.1);transform:translateY(110%);transition:transform .3s}
+.buybar.on{transform:none}
+.buybar div{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.buybar b{font-size:12px;font-weight:700;color:#6E6E6A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar span{font-size:15px;font-weight:900;color:#151515}
+.buybar a{flex:none;background:#5B87E0;color:#fff;font-weight:900;font-size:14px;padding:13px 18px;border-radius:30px}
+@media (max-width:860px){
+  .sp{grid-template-columns:1fr;grid-template-areas:"cover" "info" "detail";padding-top:76px;padding-left:0;padding-right:0}
+  .sp-info{position:static;max-height:none;overflow:visible;padding:26px var(--pad) 34px}
+  .buybar{display:flex}
+  body.has-buybar .foot{padding-bottom:96px}
+}
 </style>
 </head>
 <body>
@@ -396,7 +472,8 @@ body.light ::selection{background:var(--cy);color:#fff}
   <nav class="nav" aria-label="Main">
     <a href="#home" data-r="home"><sup>01</sup>Home</a>
     <a href="#work" data-r="work"><sup>02</sup>Work</a>
-    <a href="#about" data-r="about"><sup>03</sup>About</a>
+    <a href="#shop" data-r="shop"><sup>03</sup>Shop</a>
+    <a href="#about" data-r="about"><sup>04</sup>About</a>
   </nav>
 </header>
 
@@ -438,6 +515,14 @@ body.light ::selection{background:var(--cy);color:#fff}
 
 <!-- ================= PROJECT ================= -->
 <main id="v-project" class="view"></main>
+
+<!-- ================= SHOP ================= -->
+<main id="v-shop" class="view">
+  <div class="work-head shop-head"><h1>Shop</h1></div>
+  <div class="shop-grid" id="shopGrid"></div>
+</main>
+<main id="v-product" class="view"></main>
+<div class="buybar" id="buybar"><div><b id="bbName"></b><span id="bbPrice"></span></div><a id="bbBtn" target="_blank" rel="noopener">구매 폼 작성하기 →</a></div>
 
 <!-- ================= ABOUT ================= -->
 <main id="v-about" class="view">
@@ -511,9 +596,9 @@ body.light ::selection{background:var(--cy);color:#fff}
 /* ===================== DATA ===================== */
 const P = [
  {id:"okaa", t:"OKAA", kr:"오카", en:"Korean Corn Makgeolli OKAA — Brand Package Design", f:"brand", tag:"Brand · Package",
-  client:"Duru Brewery (두루양조)", dur:"2026.01 — 2026.03", cat:"Beverage | Korean Makgeolli", work:"Brand strategy, Identity design, Graphic design, Package design", con:"100%",
+  client:"Personal work", dur:"2026.01 — 2026.03", cat:"Beverage | Korean Makgeolli", work:"Brand strategy, Identity design, Graphic design, Package design", con:"100%",
   h:"반가운 선물, 옥수수 막걸리 브랜드",
-  txt:"'OKAA'는 강원도 홍천에 위치한 두루양조의 옥수수 막걸리 브랜드입니다. 강원도 지역특산물 옥수수를 사용하여 빚은 지역특산주를 기획하여, 지역의 이야기와 특성을 담아낸 주류 브랜드를 구상하게 되었습니다. 기존 막걸리들이 지닌 전통적이고 향토적인 이미지에서 벗어나, 보다 친근하고 매력적인 브랜드 경험을 만들고 원재료가 주는 자연적 느낌, 지역이 가지는 계절감을 표현할 수 있는 디자인 언어를 염두에 두었습니다.",
+  txt:"'OKAA'는 강원도 옥수수로 빚은 막걸리 브랜드입니다. 강원도 지역특산물 옥수수를 사용하여 빚은 지역특산주를 기획하여, 지역의 이야기와 특성을 담아낸 주류 브랜드를 구상하게 되었습니다. 기존 막걸리들이 지닌 전통적이고 향토적인 이미지에서 벗어나, 보다 친근하고 매력적인 브랜드 경험을 만들고 원재료가 주는 자연적 느낌, 지역이 가지는 계절감을 표현할 수 있는 디자인 언어를 염두에 두었습니다.",
   kw:[["지역특산주","강원도 지역특산물로 빚은 지역특산주로 지역의 이야기를 담아낸 주류 브랜드입니다."],["친근한 브랜드 경험","기존 막걸리의 전통적, 향토적 이미지에서 벗어나 보다 친근하고 매력적인 브랜드 경험을 만듭니다."],["자연의 매력","원재료가 주는 자연스러움, 지역이 가지는 계절감을 표현하는 디자인 언어를 염두에 두었습니다."]],
   sw:[["Corn yellow","#F2C851"],["Sky blue","#95B6DF"],["Soil brown","#6D4A50","#fff"],["Makgeolli ivory","#FFEDA9"]],
   img:["a03","a07","a05","a06","a08"], cap:["Key visual","Package family","Logo & pattern","Core value & color system","Package dielines"]},
@@ -596,7 +681,7 @@ const IDX={
  horse:"Season’s Greeting Design for 2026 Year of the Red Horse",
  eye:"Exhibition & Graphic Design for ‘EYE CONTACT’",
  night:"Illustration & Typography for ‘The Dream of Night’"};
-const EN={"okaa": ["A welcome gift — a corn makgeolli brand", "OKAA is the corn makgeolli brand of Duru Brewery in Hongcheon, Gangwon Province. We planned a regional specialty liquor brewed with corn, a local Gangwon product, and envisioned a liquor brand that carries the stories and character of the region. Moving away from the traditional, rustic image of existing makgeolli, the aim was a friendlier, more appealing brand experience, with a design language that expresses the natural feel of the ingredient and the seasons of the region.", [["Regional specialty liquor", "A liquor brand brewed from Gangwon's local produce, carrying the stories of its region."], ["A friendly brand experience", "Breaking from makgeolli's traditional, rustic image to create a friendlier, more appealing experience."], ["The charm of nature", "A design language that expresses the natural feel of the ingredient and the seasons of the region."]]], "poem": ["A gift that carries the heart — an herb makgeolli brand", "POEM is the herb makgeolli brand of Duru Brewery in Hongcheon, Gangwon Province. Duru Brewery brews liquor that makes everyday moments more joyful and brings happiness to those who drink it. We planned a premium line brewed with fragrant herbs and envisioned a brand with a natural, refreshing charm. A premium strategy applied throughout — in contrast to low-priced makgeolli — creates a more satisfying brand experience, positioned as 'a gift that carries the heart.'", [["Honest premium", "A premium strategy, in contrast to low-priced makgeolli, for a more satisfying brand experience."], ["A gift that carries the heart", "Positioned as 'a gift that carries the heart,' with a consistent design throughout."], ["Fragrant herbs", "A premium line brewed with fragrant herbs, capturing a natural, refreshing charm."]]], "expo": ["Beyond a simple line-up — a booth for discovering your taste", "The Seoul International Wines & Spirits Expo, held since 1992, is Korea's longest-running liquor exhibition. With drinks from Korea and abroad in one place, visitors can discover what suits their taste, and brands can read the market, check reactions to their products and leave a lasting impression. We organised Duru Brewery's regional liquors into a flow of 'local roots — diversity — expertise,' and designed a taste guide, information cards and a display strategy within a 3×3m booth.", [["Experience & taste", "The core audience is value-driven consumers who explore their taste by comparing many kinds of drinks."], ["Consumer response", "Immediate reactions to new products become an important reference for product development."], ["Brand impression", "A point where consumers and the brand meet — direct conversation leaves a lasting impression."]]], "omi": ["An omija liqueur that holds traditional Korean beauty", "OMI is the omija (five-flavour berry) liqueur brand of Duru Brewery, a brewery in Gangwon. Sold in Korea as 'Holy M,' it needed a new brand identity as it began exporting to Europe. Combining the modern impression of the existing brand with traditional Korean beauty, we developed a new identity and package. A Hangeul typographic logo and dancheong-inspired graphics convey Korean beauty and tradition in a contemporary way.", [["Made for export", "Aimed at the UK, the Netherlands and nearby Europe, for drinkers interested in Korean culture."], ["Traditional Korean beauty", "Traditional Korean beauty reinterpreted for today, applied across the whole identity."], ["Intuitive", "Omija, unfamiliar in Europe, is depicted intuitively to help consumers understand it."]]], "sprill": ["A tea brand born from the moment of sprouting", "SPRILL is a tea brand inspired by the moment a tea leaf sprouts. The thinnest stream of water (Rill) touches the leaf, the will to live sleeping inside (Will) awakens, and at last it blooms by itself (Sprill) — this flow is woven into the brand. A mysterious, magical tone and manner is applied throughout for a more sensory brand experience, positioned as 'the magic of the sprouting moment.'", [["Mysterious nature", "Inspired by the sprouting of tea leaves, carrying a natural rhythm throughout the brand."], ["The magic of sprouting", "Positioned as 'the magic of the sprouting moment,' with a consistent design language."], ["Tea with a story", "Every cup brewed becomes a small, repeating spell."]]], "horse": ["The flutter of a new year — a 2026 calendar and greeting card", "A 2026 calendar and greeting card designed with the excitement of welcoming a new year. For the Year of the Red Horse, a lively unicorn races across the fields. A horse can run anywhere on its own feet; even when breathless, if it keeps going, it will one day reach its destination. Sold online in November 2025, it reached 350,000 views on X without any paid advertising.", [["Hello, 2026!", "A unicorn racing across the fields, carrying the feeling of welcoming the new year."], ["Steps forward", "Even when breathless, keep going and you'll reach your destination."], ["Affirming existence", "As if wishing an imaginary unicorn were real — may what you hope for come true like a miracle."]]], "eye": ["Can a single image hold your gaze?", "EYE CONTACT is a visual project of making graphics freely, without any preconceived thought, and then looking back at the self that surfaces in those images. Setting aside fleeting memories, it catches the feeling of the moment. The record looks scattered at a glance, yet has its own rules: symbolic forms are arranged with hierarchy, and each image stirs a particular emotion in the viewer.", [["Visual experiment", "No set theme — images that come to mind are expressed without limits."], ["Photography", "Objects and parts of the body that represent the self, shot from the closest distance."], ["Weaving together", "Bound into a book, a series of posters and a film for exhibition."]]], "night": ["Dreaming a fairy-tale dream", "An illustration and lettering piece on the theme of 'The Dream of Night.' The moment of dreaming is the most private and intimate one. It carries the wish that, on a night when everyone is asleep, you'll dream a dream as gentle as a fairy tale.", [["Illustration of a landscape", "A wish to see, in a dream, a hazy place like an imagined landscape."], ["Flowing, connected typography", "Inspired by how dreams continue, though not every scene is remembered equally."]]],"card": ["Light rippling across a silver-foil wave", "Printed at 90×50mm on Tintoretto White 250g, with matte silver foil on the front and a single black (K) print on the back. The wave graphic flowing beneath the contact details is foil-stamped, so light ripples across it like water whenever the card tilts. Information is pared back to the essentials, letting the paper’s texture and the foil’s reflection leave the impression.", [["A silver-foil wave", "Matte silver foil on the wave graphic makes light shimmer like water as the angle changes."], ["The grain of paper", "Foil pressed into the rough grain of Tintoretto White 250g — a card you can feel with your fingertips."], ["Less information", "Only name, title, fields and contacts remain, so space and material speak first."]]], "prdx": ["A rabbit with a horn. A turtle with fur.", "This design starts from an old idiom, 兎角龜毛 (“a rabbit’s horn, a turtle’s fur”), which means something that can’t exist. It’s the debut mini album of PRDX, a fictional group: a ride through a glitched city where common sense and logic are switched off. Each of the five track titles got its own custom lettering, and fluffy fur on sleek chrome carries the symbol’s clash of textures into the letterforms.", [["Track lettering", "Glitch City is a distorted city, Zero Logic is squishy nonsense, Warning: Fluffy is fur that bites, Alien Radio is an unfamiliar frequency, and Level Up is a dawn escape."], ["✕ Symbol", "The final letter “X” stands for both Not and Unknown. The sleek chrome slash is the rabbit’s horn and the fluffy fur backslash is the turtle’s fur — where they cross, a paradox becomes a single mark."], ["Package", "Neon green and lavender meet the cold shine of chrome. An elastic band and an embroidered patch seal each box, so unboxing feels like sneaking into a secret base."]]]};
+const EN={"okaa": ["A welcome gift — a corn makgeolli brand", "OKAA is a makgeolli brand brewed with corn from Gangwon Province. We planned a regional specialty liquor brewed with corn, a local Gangwon product, and envisioned a liquor brand that carries the stories and character of the region. Moving away from the traditional, rustic image of existing makgeolli, the aim was a friendlier, more appealing brand experience, with a design language that expresses the natural feel of the ingredient and the seasons of the region.", [["Regional specialty liquor", "A liquor brand brewed from Gangwon's local produce, carrying the stories of its region."], ["A friendly brand experience", "Breaking from makgeolli's traditional, rustic image to create a friendlier, more appealing experience."], ["The charm of nature", "A design language that expresses the natural feel of the ingredient and the seasons of the region."]]], "poem": ["A gift that carries the heart — an herb makgeolli brand", "POEM is the herb makgeolli brand of Duru Brewery in Hongcheon, Gangwon Province. Duru Brewery brews liquor that makes everyday moments more joyful and brings happiness to those who drink it. We planned a premium line brewed with fragrant herbs and envisioned a brand with a natural, refreshing charm. A premium strategy applied throughout — in contrast to low-priced makgeolli — creates a more satisfying brand experience, positioned as 'a gift that carries the heart.'", [["Honest premium", "A premium strategy, in contrast to low-priced makgeolli, for a more satisfying brand experience."], ["A gift that carries the heart", "Positioned as 'a gift that carries the heart,' with a consistent design throughout."], ["Fragrant herbs", "A premium line brewed with fragrant herbs, capturing a natural, refreshing charm."]]], "expo": ["Beyond a simple line-up — a booth for discovering your taste", "The Seoul International Wines & Spirits Expo, held since 1992, is Korea's longest-running liquor exhibition. With drinks from Korea and abroad in one place, visitors can discover what suits their taste, and brands can read the market, check reactions to their products and leave a lasting impression. We organised Duru Brewery's regional liquors into a flow of 'local roots — diversity — expertise,' and designed a taste guide, information cards and a display strategy within a 3×3m booth.", [["Experience & taste", "The core audience is value-driven consumers who explore their taste by comparing many kinds of drinks."], ["Consumer response", "Immediate reactions to new products become an important reference for product development."], ["Brand impression", "A point where consumers and the brand meet — direct conversation leaves a lasting impression."]]], "omi": ["An omija liqueur that holds traditional Korean beauty", "OMI is the omija (five-flavour berry) liqueur brand of Duru Brewery, a brewery in Gangwon. Sold in Korea as 'Holy M,' it needed a new brand identity as it began exporting to Europe. Combining the modern impression of the existing brand with traditional Korean beauty, we developed a new identity and package. A Hangeul typographic logo and dancheong-inspired graphics convey Korean beauty and tradition in a contemporary way.", [["Made for export", "Aimed at the UK, the Netherlands and nearby Europe, for drinkers interested in Korean culture."], ["Traditional Korean beauty", "Traditional Korean beauty reinterpreted for today, applied across the whole identity."], ["Intuitive", "Omija, unfamiliar in Europe, is depicted intuitively to help consumers understand it."]]], "sprill": ["A tea brand born from the moment of sprouting", "SPRILL is a tea brand inspired by the moment a tea leaf sprouts. The thinnest stream of water (Rill) touches the leaf, the will to live sleeping inside (Will) awakens, and at last it blooms by itself (Sprill) — this flow is woven into the brand. A mysterious, magical tone and manner is applied throughout for a more sensory brand experience, positioned as 'the magic of the sprouting moment.'", [["Mysterious nature", "Inspired by the sprouting of tea leaves, carrying a natural rhythm throughout the brand."], ["The magic of sprouting", "Positioned as 'the magic of the sprouting moment,' with a consistent design language."], ["Tea with a story", "Every cup brewed becomes a small, repeating spell."]]], "horse": ["The flutter of a new year — a 2026 calendar and greeting card", "A 2026 calendar and greeting card designed with the excitement of welcoming a new year. For the Year of the Red Horse, a lively unicorn races across the fields. A horse can run anywhere on its own feet; even when breathless, if it keeps going, it will one day reach its destination. Sold online in November 2025, it reached 350,000 views on X without any paid advertising.", [["Hello, 2026!", "A unicorn racing across the fields, carrying the feeling of welcoming the new year."], ["Steps forward", "Even when breathless, keep going and you'll reach your destination."], ["Affirming existence", "As if wishing an imaginary unicorn were real — may what you hope for come true like a miracle."]]], "eye": ["Can a single image hold your gaze?", "EYE CONTACT is a visual project of making graphics freely, without any preconceived thought, and then looking back at the self that surfaces in those images. Setting aside fleeting memories, it catches the feeling of the moment. The record looks scattered at a glance, yet has its own rules: symbolic forms are arranged with hierarchy, and each image stirs a particular emotion in the viewer.", [["Visual experiment", "No set theme — images that come to mind are expressed without limits."], ["Photography", "Objects and parts of the body that represent the self, shot from the closest distance."], ["Weaving together", "Bound into a book, a series of posters and a film for exhibition."]]], "night": ["Dreaming a fairy-tale dream", "An illustration and lettering piece on the theme of 'The Dream of Night.' The moment of dreaming is the most private and intimate one. It carries the wish that, on a night when everyone is asleep, you'll dream a dream as gentle as a fairy tale.", [["Illustration of a landscape", "A wish to see, in a dream, a hazy place like an imagined landscape."], ["Flowing, connected typography", "Inspired by how dreams continue, though not every scene is remembered equally."]]],"card": ["Light rippling across a silver-foil wave", "Printed at 90×50mm on Tintoretto White 250g, with matte silver foil on the front and a single black (K) print on the back. The wave graphic flowing beneath the contact details is foil-stamped, so light ripples across it like water whenever the card tilts. Information is pared back to the essentials, letting the paper’s texture and the foil’s reflection leave the impression.", [["A silver-foil wave", "Matte silver foil on the wave graphic makes light shimmer like water as the angle changes."], ["The grain of paper", "Foil pressed into the rough grain of Tintoretto White 250g — a card you can feel with your fingertips."], ["Less information", "Only name, title, fields and contacts remain, so space and material speak first."]]], "prdx": ["A rabbit with a horn. A turtle with fur.", "This design starts from an old idiom, 兎角龜毛 (“a rabbit’s horn, a turtle’s fur”), which means something that can’t exist. It’s the debut mini album of PRDX, a fictional group: a ride through a glitched city where common sense and logic are switched off. Each of the five track titles got its own custom lettering, and fluffy fur on sleek chrome carries the symbol’s clash of textures into the letterforms.", [["Track lettering", "Glitch City is a distorted city, Zero Logic is squishy nonsense, Warning: Fluffy is fur that bites, Alien Radio is an unfamiliar frequency, and Level Up is a dawn escape."], ["✕ Symbol", "The final letter “X” stands for both Not and Unknown. The sleek chrome slash is the rabbit’s horn and the fluffy fur backslash is the turtle’s fur — where they cross, a paradox becomes a single mark."], ["Package", "Neon green and lavender meet the cold shine of chrome. An elastic band and an embroidered patch seal each box, so unboxing feels like sneaking into a secret base."]]]};
 /* asymmetric grid placement for Work page: [colStart, span, marginTop] */
 const LAYOUT=[[1,7,0],[9,4,120],[2,5,0],[8,5,-40],[1,4,60],[6,7,0],[3,6,0],[10,3,180],[2,6,40],[9,4,140]];
 const TOOLS=[["Illustrator",80],["Lightroom",80],["Photoshop",70],["InDesign",70],["After Effects",60],["Rhino",70],["Figma",70],["Blender",60]];
@@ -605,20 +690,21 @@ const TOOLS=[["Illustrator",80],["Lightroom",80],["Photoshop",70],["InDesign",70
 function logo(){return `<img src="img/logo.png" alt="Bumps Studio symbol">`}
 
 /* ===================== ROUTER ===================== */
-const views={home:'v-home',work:'v-work',about:'v-about'};
+const views={home:'v-home',work:'v-work',shop:'v-shop',about:'v-about'};
 function route(){
   let h=(location.hash||'#home').slice(1);
   let v='home', pid=null;
-  if(views[h]) v=h; else if(h.startsWith('work-')){pid=h.slice(5); if(P.find(p=>p.id===pid)) v='project'; else v='work';}
+  if(views[h]) v=h; else if(h.startsWith('work-')){pid=h.slice(5); if(P.find(p=>p.id===pid)) v='project'; else v='work';} else if(h.startsWith('shop-')){pid=h.slice(5); if(PROD.find(p=>p.id===pid)) v='product'; else v='shop';}
   document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
   if(v==='project') renderProject(pid);
-  document.getElementById(v==='project'?'v-project':views[v]).classList.add('on');
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(v==='project'?'work':v)));
+  if(v==='product') renderProduct(pid);
+  document.getElementById(v==='project'?'v-project':v==='product'?'v-product':views[v]).classList.add('on');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(v==='project'?'work':v==='product'?'shop':v)));
   window.scrollTo({top:0,behavior:'instant'});
-  document.body.classList.toggle('light',v==='project');
-  document.querySelectorAll('[data-logo]').forEach(i=>{i.src='img/'+i.dataset.logo+(v==='project'?'_c':'')+'.png'});
-  document.title = v==='project' ? P.find(p=>p.id===pid).t+' — BUMPS STUDIO' : ({home:'BUMPS STUDIO — Soojin Kim',work:'Work — BUMPS STUDIO',about:'About — BUMPS STUDIO'})[v];
-  try{const slug=v==='project'?'work/'+pid:(v==='home'?'':v);gtag('event','page_view',Object.assign({page_title:document.title,page_location:location.origin+'/'+slug,page_path:'/'+slug},BUMPS_INTERNAL?{traffic_type:'internal'}:{}));}catch(e){}
+  const lt=v==='project'||v==='product';document.body.classList.toggle('light',lt);document.body.classList.toggle('cream',v==='product');
+  document.querySelectorAll('[data-logo]').forEach(i=>{i.src='img/'+i.dataset.logo+(lt?'_c':'')+'.png'});
+  document.title = v==='project' ? P.find(p=>p.id===pid).t+' — BUMPS STUDIO' : v==='product' ? PROD.find(p=>p.id===pid).t+' — BUMPS STUDIO Shop' : ({home:'BUMPS STUDIO — Soojin Kim',work:'Work — BUMPS STUDIO',shop:'Shop — BUMPS STUDIO',about:'About — BUMPS STUDIO'})[v];
+  try{const slug=v==='project'?'work/'+pid:v==='product'?'shop/'+pid:(v==='home'?'':v);gtag('event','page_view',Object.assign({page_title:document.title,page_location:location.origin+'/'+slug,page_path:'/'+slug},BUMPS_INTERNAL?{traffic_type:'internal'}:{}));}catch(e){}
   observe();
 }
 addEventListener('hashchange',route);
@@ -798,6 +884,84 @@ for(let i=PO.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[PO[i],PO
  pv.addEventListener('click',hide);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&on)hide()});
 })();
+
+/* ===================== SHOP ===================== */
+const FORM_URL="https://docs.google.com/forms/d/1B-pDHToIJH1dPN7VwyJvVV_RvVPOgEUe-zHOESonBuU/viewform";
+const PROD=[{id:"calendar2027",t:"2027 Habit Tracker Calendar",kr:"2027 해빗트래커 달력 세트",price:9500,ship:3500,badge:"PRE-ORDER",
+  sub:"12장 · 100×200mm",imgs:["s01","s02","s03","s04","s05","s06","s07"],hot:{img:"s02",top:94.2,h:4.1}}];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+document.getElementById('shopGrid').innerHTML=PROD.map(p=>`<a class="sc" href="#shop-${p.id}">
+  <div class="ph"><img src="img/${p.imgs[0]}.webp" alt="${p.t}"><span class="badge">${p.badge}</span></div>
+  <h3>${p.t}</h3><p>${p.kr} · ${p.sub}</p><div class="pr">${won(p.price)}</div></a>`).join('');
+function trackForm(){try{gtag('event','click_purchase_form',{item_id:'calendar2027'})}catch(e){}}
+function renderProduct(id){
+  const p=PROD.find(x=>x.id===id),v=document.getElementById('v-product');
+  const det=p.imgs.slice(1).map(im=>`<div class="img-wrap"><img src="img/${im}.webp" alt="${p.kr} 상세 이미지" loading="lazy">${p.hot.img===im?`<a class="hot-buy" href="${FORM_URL}" target="_blank" rel="noopener" style="top:${p.hot.top}%;height:${p.hot.h}%" aria-label="구매 폼 작성하기" onclick="trackForm()"></a>`:''}</div>`).join('');
+  v.innerHTML=`<div class="sp">
+  <div class="sp-cover"><img src="img/${p.imgs[0]}.webp" alt="${p.t}"></div>
+  <aside class="sp-info">
+    <a class="sp-back" href="#shop">← Shop</a>
+    <div class="sp-tag"><b>${p.badge}</b>판매 기간 12.13(일) – 12.27(일)</div>
+    <h1>${p.t}</h1>
+    <p class="kr">${p.kr}</p>
+    <div class="price">${won(p.price)}<small>+ 배송비 ${won(p.ship)}</small></div>
+    <dl class="spec">
+      <div><dt>구성</dt><dd>12장 (1세트)<br>앞면 달력 / 뒷면 해빗트래커</dd></div>
+      <div><dt>크기</dt><dd>100 × 200 mm</dd></div>
+      <div><dt>재질</dt><dd>백색모조 220g</dd></div>
+      <div><dt>판매 기간</dt><dd>2026.12.13(일) – 12.27(일)</dd></div>
+      <div><dt>발송</dt><dd>2026.12.28(월)부터 순차 발송</dd></div>
+      <div><dt>배송비</dt><dd>${won(p.ship)} (주문 1건 기준)</dd></div>
+    </dl>
+    <div class="qty"><span>수량</span><span class="st"><button type="button" id="qm" aria-label="수량 줄이기">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="수량 늘리기">+</button></span></div>
+    <div class="total"><span>입금하실 금액 (배송비 포함)</span><b id="qt"></b></div>
+    <a class="buy" href="${FORM_URL}" target="_blank" rel="noopener" onclick="trackForm()">구매 폼 작성하기 →</a>
+    <div class="acct">입금 계좌 · <b>카카오뱅크 3333-22-6280405</b><br>예금주 김수진<button type="button" id="cpAcct">계좌 복사</button></div>
+    <ol class="howto"><li>구매 폼을 작성해 주세요.</li><li>폼 작성 후 24시간 이내에 위 계좌로 입금해 주세요.</li><li>입금이 확인되면 주문이 확정되고, 12.28(월)부터 순차 발송됩니다.</li></ol>
+    <div class="acc">
+      <details open><summary>Order &amp; Payment<small>주문·결제</small></summary><ul>
+        <li>본 상품은 <em>선주문(Pre-order) 상품</em>으로, 판매 기간 동안 주문을 받은 뒤 일괄 발송합니다.</li>
+        <li>결제는 <em>계좌이체</em>로만 받습니다. 구매 폼 작성 후 안내된 계좌로 입금해 주세요.</li>
+        <li>입금액은 <em>9,500원 × 수량 + 배송비 3,500원</em>입니다.</li>
+        <li>주문자명과 입금자명이 다르면 폼에 꼭 적어주세요.</li>
+        <li>폼 작성 후 24시간 안에 입금이 확인되지 않으면 주문이 취소될 수 있습니다.</li>
+      </ul></details>
+      <details><summary>Shipping<small>배송</small></summary><ul>
+        <li>배송비는 주문 1건당 <em>3,500원</em>입니다. 제주·도서산간 지역은 추가 배송비가 생길 수 있으며 따로 안내드립니다.</li>
+        <li>선주문 상품으로 <em>2026.12.28(월)부터 순차 발송</em>되며, 발송 후 보통 1~3일(주말·공휴일 제외) 안에 도착합니다.</li>
+        <li>주문 1건은 택배 1개로 발송됩니다. 여러 주문을 합배송하고 싶으시면 인스타그램 DM으로 문의해 주세요.</li>
+        <li>배송지 변경은 <em>12.27(일) 23:59까지</em> 가능합니다.</li>
+        <li>주소를 잘못 적어 생긴 반송·분실은 책임지기 어려우니, 주소와 우편번호를 정확히 적어주세요.</li>
+      </ul></details>
+      <details><summary>Exchange &amp; Return<small>교환·반품</small></summary><ul>
+        <li>교환·반품은 반드시 <em>인스타그램 DM으로 먼저 문의</em>해 주세요. 미리 연락 없이 보내신 상품은 처리가 늦어지거나 반송될 수 있습니다.</li>
+        <li>파손·오인쇄·구성 누락 같은 <em>상품 불량</em>은 받으신 날로부터 3일 안에 사진과 함께 알려주세요. 교환해 드리며 배송비는 범프스 스튜디오가 부담합니다.</li>
+        <li>판매 기간(12.27) 안에 주문을 취소하시면 전액 환불해 드립니다.</li>
+        <li>선주문 제작 상품이라 판매 기간이 끝난 뒤에는 단순 변심에 의한 취소·반품이 어렵습니다.</li>
+        <li>필기하거나 사용한 상품, 구매자 부주의로 훼손된 상품은 교환·반품이 어렵습니다.</li>
+      </ul></details>
+      <details><summary>Notice<small>유의사항</small></summary><ul>
+        <li>인쇄 공정상 잉크 번짐, 티끌, 작은 점, 스크래치, 미세한 밀림이 있을 수 있으며 이는 불량이 아닙니다.</li>
+        <li>모니터·기기 환경에 따라 화면과 실제 인쇄물의 색감이 다를 수 있으며, 이로 인한 반품은 불가합니다.</li>
+      </ul></details>
+      <details><summary>Privacy<small>개인정보</small></summary><ul>
+        <li>구매 폼으로 받은 개인정보(성함, 연락처, 이메일, 주소)는 주문 확인·배송·문의 응대에만 사용합니다.</li>
+        <li>제공받은 개인정보는 <em>3개월간 보관한 뒤 폐기</em>합니다.</li>
+      </ul></details>
+    </div>
+    <p class="contact">모든 문의는 인스타그램 <a href="https://www.instagram.com/bumps_studio/" target="_blank" rel="noopener">@bumps_studio</a> DM으로 부탁드립니다.</p>
+  </aside>
+  <div class="sp-detail">${det}</div>
+</div>`;
+  let n=1;const upd=()=>{document.getElementById('qn').textContent=n;const t=won(p.price*n+p.ship);document.getElementById('qt').textContent=t;document.getElementById('bbPrice').textContent=t};
+  document.getElementById('qm').onclick=()=>{if(n>1){n--;upd()}};document.getElementById('qp').onclick=()=>{if(n<20){n++;upd()}};
+  document.getElementById('cpAcct').onclick=async()=>{try{await navigator.clipboard.writeText('3333226280405');toast('계좌번호를 복사했어요')}catch(e){toast('카카오뱅크 3333-22-6280405 (김수진)')}};
+  document.getElementById('bbName').textContent='입금 금액 (배송비 포함)';const bb=document.getElementById('bbBtn');bb.href=FORM_URL;bb.onclick=trackForm;upd();
+}
+(()=>{const bar=document.getElementById('buybar');
+ const chk=()=>{const on=document.getElementById('v-product').classList.contains('on');document.body.classList.toggle('has-buybar',on);
+   if(!on){bar.classList.remove('on');return}const b=document.querySelector('#v-product .buy');if(!b)return;const r=b.getBoundingClientRect();bar.classList.toggle('on',r.bottom<0||r.top>innerHeight)};
+ addEventListener('scroll',chk,{passive:true});addEventListener('hashchange',()=>setTimeout(chk,60));setTimeout(chk,300);})();
 
 /* name card flip */
 (()=>{const nc=document.getElementById('nc'),tilt=document.getElementById('ncTilt'),hint=document.getElementById('ncHint');let touched=false;
