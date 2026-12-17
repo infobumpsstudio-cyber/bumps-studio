@@ -921,7 +921,7 @@ function renderProduct(id){
     <div class="qty"><span>수량</span><span class="st"><button type="button" id="qm" aria-label="수량 줄이기">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="수량 늘리기">+</button></span></div>
     <div class="qty"><span>배송 지역</span><span class="seg" id="zone"><button type="button" class="on" data-z="0">일반 지역</button><button type="button" data-z="1">제주·도서산간</button></span></div>
     <div class="total"><span>입금하실 금액 <small id="qs"></small></span><b id="qt"></b></div>
-    <div class="acct">입금 계좌 · <b>하나은행 37391349494907</b><br>예금주 김수진<button type="button" id="cpAcct">계좌 복사</button></div>
+    <div class="acct">입금 계좌 · <b>토스뱅크 1000-0719-6532</b><br>예금주 김수진<button type="button" id="cpAcct">계좌 복사</button></div>
     <ol class="howto"><li>위 금액을 계좌로 먼저 입금해 주세요.</li><li>입금 후 구매 폼을 작성해 주세요. (입금자명·입금 시각 입력)</li><li>입금이 확인되면 주문이 확정되고, 12.28(월)부터 순차 발송됩니다.</li></ol>
     <a class="buy" href="${FORM_URL}" target="_blank" rel="noopener" onclick="trackForm()">입금 후 구매 폼 작성하기 →</a>
     <div class="acc">
@@ -961,7 +961,7 @@ function renderProduct(id){
 </div>`;
   let n=1,z=0;const upd=()=>{document.getElementById('qn').textContent=n;const sh=z?p.shipFar:p.ship;const t=won(p.price*n+sh);document.getElementById('qs').textContent=`(${won(p.price)} × ${n} + 배송비 ${won(sh)})`;document.getElementById('qt').textContent=t;document.getElementById('bbPrice').textContent=t};
   document.querySelectorAll('#zone button').forEach(b=>b.onclick=()=>{z=+b.dataset.z;document.querySelectorAll('#zone button').forEach(x=>x.classList.toggle('on',x===b));upd()});document.getElementById('qm').onclick=()=>{if(n>1){n--;upd()}};document.getElementById('qp').onclick=()=>{if(n<20){n++;upd()}};
-  document.getElementById('cpAcct').onclick=async()=>{try{await navigator.clipboard.writeText('37391349494907');toast('계좌번호를 복사했어요')}catch(e){toast('하나은행 37391349494907 (김수진)')}};
+  document.getElementById('cpAcct').onclick=async()=>{try{await navigator.clipboard.writeText('100007196532');toast('계좌번호를 복사했어요')}catch(e){toast('토스뱅크 1000-0719-6532 (김수진)')}};
   document.getElementById('bbName').textContent='입금 금액 (배송비 포함)';const bb=document.getElementById('bbBtn');bb.href=FORM_URL;bb.onclick=trackForm;upd();
 }
 (()=>{const bar=document.getElementById('buybar');
